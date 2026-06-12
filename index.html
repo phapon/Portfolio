@@ -1,63 +1,381 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My IT Professional Portfolio</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 20px; }
-        .container { max-width: 1000px; margin: auto; }
-        h1 { text-align: center; color: #2c3e50; margin-bottom: 40px; }
-        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
-        .card:hover { transform: translateY(-5px); }
-        .card h3 { margin-top: 0; color: #3498db; }
-        .tech-stack { font-size: 0.9em; color: #7f8c8d; margin-bottom: 15px; }
-        .btn { display: inline-block; padding: 8px 15px; background: #2c3e50; color: white; text-decoration: none; border-radius: 4px; font-size: 0.9em; }
-        .btn:hover { background: #1a252f; }
-        .loading { text-align: center; color: #7f8c8d; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PHAPONSAK TONGIN | Portfolio</title>
+
+<meta name="description" content="Technical Support, System Administrator, System Engineer, Electrical Technician">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Segoe UI,Tahoma,sans-serif;
+}
+
+.hero-bg{
+background:linear-gradient(
+135deg,
+#020617,
+#0f172a,
+#0369a1
+);
+}
+
+.card{
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.gallery img{
+cursor:pointer;
+transition:.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.03);
+}
+
+#lightbox{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.95);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+#lightbox img{
+max-width:90%;
+max-height:90%;
+}
+
+.skill{
+background:#1e293b;
+padding:12px;
+border-radius:8px;
+}
+</style>
+
 </head>
-<body>
-    <div class="container">
-        <h1>IT Professional Portfolio</h1>
-        <div id="portfolio-container" class="portfolio-grid">
-            <p class="loading">กำลังโหลดข้อมูลผลงาน...</p>
-        </div>
-    </div>
 
-    <script>
-        // นำ Web App URL ที่ได้จากขั้นตอนที่ 2 มาวางแทนที่ข้อความด้านล่าง
-        const API_URL = 'https://script.google.com/macros/s/AKfycbzYp5n3YojpLgYjXByI9dipAYuHkVoxKTT0cSscb104gOkru0oSC0t796pNySv16LeSxg/exec';
+<body class="bg-slate-900 text-white">
 
-        async function loadPortfolio() {
-            try {
-                const response = await fetch(API_URL);
-                const data = await response.json();
-                
-                const container = document.getElementById('portfolio-container');
-                container.innerHTML = ''; 
+<!-- Navbar -->
+<nav class="fixed top-0 left-0 right-0 bg-slate-900/90 backdrop-blur z-50">
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between">
 
-                data.forEach(item => {
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <h3>${item.ProjectName}</h3>
-                        <p><strong>Role:</strong> ${item.Role}</p>
-                        <p>${item.Description}</p>
-                        <p class="tech-stack"><strong>Tech Stack:</strong> ${item.TechStack}</p>
-                        ${item.ProjectURL ? `<a href="${item.ProjectURL}" target="_blank" class="btn">View Project</a>` : ''}
-                    `;
-                    container.appendChild(card);
-                });
-            } catch (error) {
-                document.getElementById('portfolio-container').innerHTML = 
-                    '<p style="color:red; text-align:center;">ไม่สามารถโหลดข้อมูลได้ กรุณาตรวจสอบการเชื่อมต่อหรือ URL</p>';
-                console.error('Error fetching data:', error);
-            }
-        }
+<h1 class="font-bold text-sky-400">
+PHAPONSAK TONGIN
+</h1>
 
-        loadPortfolio();
-    </script>
+<div class="hidden md:flex gap-6">
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#license">License</a>
+<a href="#certificates">Certificates</a>
+<a href="#contact">Contact</a>
+</div>
+
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero-bg min-h-screen flex items-center">
+
+<div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+
+<div>
+
+<h1 class="text-5xl md:text-6xl font-bold mb-4">
+PHAPONSAK TONGIN
+</h1>
+
+<p class="text-sky-400 text-xl mb-6">
+Technical Support • System Administrator • System Engineer • Electrical Technician
+</p>
+
+<p class="text-gray-300 mb-8 leading-8">
+Experienced in IT Infrastructure, Network Systems,
+Technical Support, Server Administration and Building Electrical Installation.
+</p>
+
+<div class="flex gap-4 flex-wrap">
+
+<a href="assets/resume.pdf"
+class="bg-sky-500 px-6 py-3 rounded-lg hover:bg-sky-600">
+Download Resume
+</a>
+
+<a href="#contact"
+class="border border-sky-500 px-6 py-3 rounded-lg">
+Contact Me
+</a>
+
+</div>
+
+</div>
+
+<div class="text-center">
+
+<img
+src="assets/profile.jpg"
+alt="Profile"
+class="w-72 h-72 mx-auto rounded-full object-cover border-4 border-sky-400">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- About -->
+<section id="about" class="py-24">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<h2 class="text-4xl font-bold text-sky-400 mb-10">
+About Me
+</h2>
+
+<div class="grid md:grid-cols-2 gap-10">
+
+<div class="card bg-slate-800 p-8 rounded-xl">
+
+<h3 class="text-2xl font-bold mb-4">
+ภาษาไทย
+</h3>
+
+<p class="leading-8 text-gray-300">
+ช่างเทคนิคที่มีประสบการณ์ด้านระบบคอมพิวเตอร์
+ระบบเครือข่าย และงานไฟฟ้าภายในอาคาร
+
+มีความสามารถในการติดตั้ง ดูแล และแก้ไขปัญหา
+Windows Server, Network Infrastructure,
+IT Support และงานบำรุงรักษาระบบไฟฟ้า
+
+พร้อมเรียนรู้และพัฒนาความรู้ใหม่ๆ อย่างต่อเนื่อง
+</p>
+
+</div>
+
+<div class="card bg-slate-800 p-8 rounded-xl">
+
+<h3 class="text-2xl font-bold mb-4">
+English
+</h3>
+
+<p class="leading-8 text-gray-300">
+Experienced Computer and Electrical Technician
+with expertise in IT Infrastructure,
+Network Systems, Server Administration,
+Technical Support and Building Electrical Installation.
+
+Dedicated to continuous learning and professional growth.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Skills -->
+<section id="skills" class="py-24 bg-slate-800">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<h2 class="text-4xl font-bold text-sky-400 mb-10">
+Skills
+</h2>
+
+<div class="grid md:grid-cols-3 gap-6">
+
+<div class="card bg-slate-900 p-6 rounded-xl">
+
+<h3 class="text-xl font-bold text-sky-400 mb-4">
+IT Infrastructure
+</h3>
+
+<div class="space-y-2">
+<div class="skill">Windows Server</div>
+<div class="skill">Active Directory</div>
+<div class="skill">DNS / DHCP</div>
+<div class="skill">Microsoft 365</div>
+<div class="skill">VMware</div>
+<div class="skill">Hyper-V</div>
+</div>
+
+</div>
+
+<div class="card bg-slate-900 p-6 rounded-xl">
+
+<h3 class="text-xl font-bold text-sky-400 mb-4">
+System Administration
+</h3>
+
+<div class="space-y-2">
+<div class="skill">User Management</div>
+<div class="skill">Backup & Recovery</div>
+<div class="skill">Monitoring</div>
+<div class="skill">System Security</div>
+<div class="skill">Troubleshooting</div>
+</div>
+
+</div>
+
+<div class="card bg-slate-900 p-6 rounded-xl">
+
+<h3 class="text-xl font-bold text-sky-400 mb-4">
+Electrical
+</h3>
+
+<div class="space-y-2">
+<div class="skill">Electrical Installation</div>
+<div class="skill">Maintenance</div>
+<div class="skill">Preventive Maintenance</div>
+<div class="skill">Electrical Safety</div>
+<div class="skill">Building Wiring</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- License -->
+<section id="license" class="py-24">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<h2 class="text-4xl font-bold text-sky-400 mb-10">
+Professional License
+</h2>
+
+<div class="card bg-slate-800 p-8 rounded-xl">
+
+<h3 class="text-2xl font-bold mb-4">
+ช่างไฟฟ้าภายในอาคาร ระดับ 1
+</h3>
+
+<p class="text-gray-300 mb-6">
+กรมพัฒนาฝีมือแรงงาน
+</p>
+
+<img
+src="assets/license/electrical-level1.jpg"
+class="gallery-image rounded-lg max-w-xl">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Certificates -->
+<section id="certificates" class="py-24 bg-slate-800">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<h2 class="text-4xl font-bold text-sky-400 mb-10">
+Certificates
+</h2>
+
+<div class="grid md:grid-cols-3 gap-6 gallery">
+
+<img src="assets/certificates/cert1.jpg" class="gallery-image rounded-lg">
+<img src="assets/certificates/cert2.jpg" class="gallery-image rounded-lg">
+<img src="assets/certificates/cert3.jpg" class="gallery-image rounded-lg">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Contact -->
+<section id="contact" class="py-24">
+
+<div class="max-w-4xl mx-auto px-6 text-center">
+
+<h2 class="text-4xl font-bold text-sky-400 mb-8">
+Contact
+</h2>
+
+<p class="text-2xl mb-3">
+PHAPONSAK TONGIN
+</p>
+
+<p class="mb-2">
+📧 phaponsak@hotmail.com
+</p>
+
+<p class="mb-8">
+📱 092-925-4585
+</p>
+
+<a
+href="mailto:phaponsak@hotmail.com"
+class="bg-sky-500 px-6 py-3 rounded-lg hover:bg-sky-600">
+Send Email
+</a>
+
+</div>
+
+</section>
+
+<footer class="bg-black py-6 text-center text-gray-400">
+© 2026 PHAPONSAK TONGIN Portfolio
+</footer>
+
+<!-- Lightbox -->
+
+<div id="lightbox">
+<img id="lightbox-img">
+</div>
+
+<script>
+
+const images=document.querySelectorAll('.gallery-image');
+
+const lightbox=document.getElementById('lightbox');
+
+const lightboxImg=document.getElementById('lightbox-img');
+
+images.forEach(img=>{
+
+img.addEventListener('click',()=>{
+
+lightbox.style.display='flex';
+
+lightboxImg.src=img.src;
+
+});
+
+});
+
+lightbox.addEventListener('click',()=>{
+
+lightbox.style.display='none';
+
+});
+
+</script>
+
 </body>
 </html>
